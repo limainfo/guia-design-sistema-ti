@@ -3,6 +3,26 @@
 **Origem:** Aula 3 — Ebook, pp. 2–10; Slides, pp. 5–11.  
 **Objetivo:** entender o pipeline de entrega frontend e reduzir custo de download e execução.
 
+## 0. Primeiro experimento — Separar código utilizado e não utilizado
+
+**[APROFUNDAMENTO DIDÁTICO]** Este experimento simula a seleção de funções. Não executa tree shaking real: isso é uma otimização do bundler durante build.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/07-modulos.js` a partir da raiz do repositório.
+
+```js
+const math = { somar: (a,b) => a+b, multiplicar: (a,b) => a*b };
+const { somar } = math;
+console.log(somar(2,3));
+```
+
+Resultado esperado:
+
+```text
+5
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. Para que servem os bundlers?
 
 Bundlers processam o grafo de dependências, organizam entradas e saídas, transformam módulos e recursos, e geram assets destinados a browsers. Eles podem fazer *tree shaking*, minificação, chunking e code splitting. **Não é correto dizer que todo projeto moderno resulta necessariamente em um único `bundle.js`:** múltiplos chunks podem ser melhores para cache e carregamento sob demanda.

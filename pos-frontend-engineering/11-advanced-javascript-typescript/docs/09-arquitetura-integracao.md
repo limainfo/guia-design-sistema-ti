@@ -3,6 +3,27 @@
 **Origem:** Aula 3 — Ebook, pp. 22–31; Slides, pp. 22–37.  
 **Objetivo:** separar responsabilidades e integrar frontend e backend mantendo contratos verificáveis.
 
+## 0. Primeiro experimento — Da entrada à regra de negócio
+
+**[APROFUNDAMENTO DIDÁTICO]** Sem servidor HTTP nem banco: a função de entrada chama a regra e devolve uma resposta. A separação permite testar a regra isoladamente.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/09-camadas.js` a partir da raiz do repositório.
+
+```js
+function validar(nome) { if (!nome.trim()) throw new Error("Nome obrigatório"); return nome.trim(); }
+function cadastrar(nome) { return { nome: validar(nome) }; }
+function rota(body) { return { status: 201, dados: cadastrar(body.nome) }; }
+console.log(JSON.stringify(rota({ nome: " Mouse " })));
+```
+
+Resultado esperado:
+
+```text
+{"status":201,"dados":{"nome":"Mouse"}}
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. Aplicação do curso
 
 A Aula 3 apresenta uma API em **Express + TypeScript**, persistência com **Prisma + SQLite** e validação com **Zod**. Em seguida, refatora uma implementação monolítica para camadas com rotas, serviço, repositório e contratos; o frontend React passa a consumir a API de produtos.
@@ -140,6 +161,8 @@ A Aula 3 demonstra `prisma/schema.prisma`, um banco SQLite local e migrações c
 
 ## 8. SOLID aplicado
 
+**Trilha didática:** [Capítulo completo de SOLID: cinco princípios, traduções e laboratórios](13-solid.md).
+
 | Princípio | Diretriz prática | Exemplo do domínio Produto |
 |---|---|---|
 | **S — SRP** | um motivo principal de mudança | controller adapta HTTP, serviço coordena regra, repo persiste |
@@ -151,6 +174,8 @@ A Aula 3 demonstra `prisma/schema.prisma`, um banco SQLite local e migrações c
 **Leitura crítica:** SOLID são heurísticas de desenho, não motivo para criar interfaces para cada função. O valor aparece na manutenção, nos testes e nos pontos de variação reais.
 
 ## 9. Clean Code e pontos de atenção
+
+**Trilha didática:** [Capítulo completo de Clean Code: antes/depois e testes](12-clean-code.md).
 
 - Use nomes que indiquem intenção (`buscarProdutoPorId`) e funções com efeitos previsíveis.
 - Centralize regras que evoluem juntas; evite duplicidade de conhecimento e validação inconsistente.

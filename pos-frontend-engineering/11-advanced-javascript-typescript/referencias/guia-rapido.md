@@ -1,5 +1,14 @@
 # Guia rápido — JavaScript e TypeScript no dia a dia
 
+## Consulta inicial — revisão v2
+
+- [Como executar no Node REPL](../docs/00-laboratorio-interativo.md): `node`, `.editor`, Ctrl+D, `.exit`.
+- [Clean Code](../docs/12-clean-code.md): nomes significativos, funções coesas, DRY, KISS, YAGNI, efeitos colaterais, testes.
+- [SOLID](../docs/13-solid.md): SRP (Single Responsibility), OCP (Open/Closed), LSP (Liskov Substitution), ISP (Interface Segregation), DIP (Dependency Inversion).
+- [Design Patterns](../docs/14-design-patterns.md): Singleton compartilha instância; Factory escolhe criação; Strategy troca algoritmo; Observer notifica inscritos; Builder constrói em etapas; Repository abstrai acesso aos dados.
+
+
+
 > Abra este arquivo quando precisar lembrar **sintaxe, padrões, decisões e comandos**. Explicações completas nos capítulos correspondentes.
 
 ## 1. Sintaxe JS de alto uso

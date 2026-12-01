@@ -3,6 +3,29 @@
 **Origem:** Aula 2 — Ebook, pp. 28–30; Slides, pp. 35–39. Complemento: Aula 3 — Slides, pp. 36–37.  
 **Objetivo:** impedir regressões e testar contratos sem tornar a suíte frágil.
 
+## 0. Primeiro experimento — Teste de comportamento
+
+**[APROFUNDAMENTO DIDÁTICO]** Arrange: preparar os dados. Act: executar a função. Assert: conferir resultado. Não é preciso instalar Jest para este primeiro teste.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/06-assert.js` a partir da raiz do repositório.
+
+```js
+const assert = require("node:assert/strict");
+const dobro = n => n * 2;
+const entrada = 4;
+const resultado = dobro(entrada);
+assert.equal(resultado, 8);
+console.log("Teste passou");
+```
+
+Resultado esperado:
+
+```text
+Teste passou
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. Pirâmide de testes
 
 ```mermaid

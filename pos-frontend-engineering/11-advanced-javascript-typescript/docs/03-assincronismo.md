@@ -3,6 +3,33 @@
 **Origem:** Aula 1 — Ebook, pp. 19–28; Slides, pp. 29–37.  
 **Objetivo:** compreender execução não bloqueante, composição e tratamento seguro de falhas.
 
+## 0. Primeiro experimento — Promise e await sem rede
+
+**[APROFUNDAMENTO DIDÁTICO]** Uma Promise representa um resultado futuro. O executor roda imediatamente; a continuação de await é assíncrona.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/03-promise.js` a partir da raiz do repositório.
+
+```js
+async function buscar() { return "Produto"; }
+async function executar() {
+  console.log("Início");
+  const dado = await buscar();
+  console.log(dado);
+}
+executar();
+console.log("Fim síncrono");
+```
+
+Resultado esperado:
+
+```text
+Início
+Fim síncrono
+Produto
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. O que é assíncrono?
 
 JavaScript costuma executar código de aplicação em uma **thread principal** por ambiente de execução; APIs do runtime e o Event Loop tornam possível **agendar** trabalho sem bloquear a pilha enquanto se espera por I/O. **Assíncrono não significa necessariamente paralelo.** Cálculo pesado executado na thread principal bloqueia a interface, ainda que esteja dentro de uma função `async`.

@@ -3,6 +3,30 @@
 **Origem:** Aula 4 — Ebook, pp. 10–14; Slides, pp. 22–49.  
 **Objetivo:** aplicar tipos utilitários, padrões de criação/comportamento e gerenciamento de dados compartilhados.
 
+## 0. Primeiro experimento — Reducer puro sem Redux
+
+**[APROFUNDAMENTO DIDÁTICO]** Um reducer recebe estado anterior e ação e devolve o próximo estado. Redux acrescenta store, dispatch e assinatura de mudanças.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/11-reducer.js` a partir da raiz do repositório.
+
+```js
+function reducer(estado, acao) {
+  if (acao.tipo === "incrementar") return { count: estado.count + 1 };
+  return estado;
+}
+const antes = { count: 0 };
+const depois = reducer(antes, { tipo: "incrementar" });
+console.log(antes.count, depois.count, antes === depois);
+```
+
+Resultado esperado:
+
+```text
+0 1 false
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. `keyof`, indexed access e generics
 
 ```ts
@@ -83,6 +107,8 @@ Decorators agregam comportamento a declarações suportadas. **[ATUALIZAÇÃO T�
 Para cache simples, uma função explícita pode ser mais fácil de entender e manter do que metaprogramação.
 
 ## 5. Singleton
+
+**Trilha didática:** [Capítulo completo de Design Patterns: motivação, funcionamento, diagramas e execução](14-design-patterns.md).
 
 ```ts
 class Logger {

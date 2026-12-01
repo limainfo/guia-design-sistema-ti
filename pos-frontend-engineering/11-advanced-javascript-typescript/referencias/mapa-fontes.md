@@ -54,3 +54,14 @@ O PDF **Materiais Complementares.pdf**, de uma página, contém uma referência 
 ## Conteúdos de aprofundamento
 
 Itens como React com cleanup de Fetch, guardas de validação, `Retry-After`/idempotência, arquitetura atual do Vite 8, TypeScript 7 e alertas sobre RxJS cold/hot **não representam necessariamente formulações do docente**: foram adicionados para evitar recomendações desatualizadas ou incompletas no cotidiano de engenharia. A justificativa e as fontes públicas estão em [Atualizações 2026](atualizacoes-2026.md).
+
+## Complementos da revisão didática v2
+
+| Capítulo | Base |
+|---|---|
+| 00 | Aula 1: configuração Node; REPL e metodologia acrescentados |
+| 12 | Aula 3, Ebook pp. 25–28: Clean Code; KISS/YAGNI e exemplos próprios complementares |
+| 13 | Aula 3, Ebook pp. 29–30: SOLID; laboratórios próprios |
+| 14 | Aula 4, Ebook pp. 12–13 e slides de padrões; Repository na Aula 2; exemplos próprios |
+
+As primeiras experiências dos capítulos 01–11 são complementos didáticos, não transcrições dos PDFs.

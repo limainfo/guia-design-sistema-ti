@@ -3,6 +3,29 @@
 **Origem:** Aula 1 — Ebook, pp. 2–8; Slides, pp. 5–19.  
 **Objetivo:** dominar os recursos de linguagem utilizados diariamente em aplicações frontend e backend Node.js.
 
+## 0. Primeiro experimento — Desestruturação, spread e valores padrão
+
+**[APROFUNDAMENTO DIDÁTICO]** Desestruturar extrai propriedades para variáveis; spread cria outro objeto; `??` só usa o padrão para null ou undefined.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/01-basico.js` a partir da raiz do repositório.
+
+```js
+const produto = { nome: "Mouse", preco: 50 };
+const { nome, preco } = produto;
+const oferta = { ...produto, preco: 40 };
+console.log(nome, preco, oferta.preco);
+console.log(0 ?? 10);
+```
+
+Resultado esperado:
+
+```text
+Mouse 50 40
+0
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. Runtime, linguagem e ferramentas
 
 - **ECMAScript** especifica a linguagem; **JavaScript** é a implementação executada por motores como V8 e SpiderMonkey.

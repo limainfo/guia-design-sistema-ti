@@ -3,6 +3,32 @@
 **Origem:** Aula 2 — Ebook, pp. 2–12; Slides, pp. 5–22.  
 **Objetivo:** modelar contratos expressivos, classes reutilizáveis e estados impossíveis de confundir.
 
+## 0. Primeiro experimento — Classe, instância e campo privado
+
+**[APROFUNDAMENTO DIDÁTICO]** A classe é um modelo; new cria uma instância. #saldo só pode ser acessado dentro da classe. O getter expõe leitura.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/04-oo.js` a partir da raiz do repositório.
+
+```js
+class Conta {
+  #saldo = 0;
+  depositar(valor) { this.#saldo += valor; }
+  get saldo() { return this.#saldo; }
+}
+const a = new Conta();
+const b = new Conta();
+a.depositar(50);
+console.log(a.saldo, b.saldo);
+```
+
+Resultado esperado:
+
+```text
+50 0
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. Classes e encapsulamento
 
 ```ts

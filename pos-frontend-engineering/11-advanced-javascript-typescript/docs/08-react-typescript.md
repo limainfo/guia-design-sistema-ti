@@ -3,6 +3,29 @@
 **Origem:** Aula 3 — Ebook, pp. 11–21; Slides, pp. 12–21.  
 **Objetivo:** construir componentes React tipados, previsíveis e reutilizáveis.
 
+## 0. Primeiro experimento — Estado e renderização: modelo mental
+
+**[APROFUNDAMENTO DIDÁTICO]** Uma função de apresentação recebe estado e produz uma string. É uma analogia didática de React, não uma implementação de React ou do seu scheduler.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/08-estado.js` a partir da raiz do repositório.
+
+```js
+function render(estado) { return `Contador: ${estado.count}`; }
+const antes = { count: 0 };
+const depois = { ...antes, count: antes.count + 1 };
+console.log(render(antes));
+console.log(render(depois));
+```
+
+Resultado esperado:
+
+```text
+Contador: 0
+Contador: 1
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. TSX: sintaxe de interface tipada
 
 **JSX** representa elementos React com uma sintaxe parecida com HTML. **TSX** permite JSX em arquivos TypeScript (`.tsx`). JSX não é literalmente HTML inserido numa string e não deve ser confundido com manipulação imperativa do DOM.

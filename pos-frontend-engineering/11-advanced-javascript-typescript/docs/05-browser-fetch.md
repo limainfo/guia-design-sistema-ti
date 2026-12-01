@@ -3,6 +3,28 @@
 **Origem:** Aula 2 — Ebook, pp. 13–27; Slides, pp. 23–34.  
 **Objetivo:** implementar interfaces seguras, responsivas e robustas diante de APIs instáveis.
 
+## 0. Primeiro experimento — Interpretar resposta HTTP sem internet
+
+**[APROFUNDAMENTO DIDÁTICO]** Response simula o objeto retornado por fetch; `ok` é true apenas para status 200–299. O exemplo não faz uma chamada de rede.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/05-fetch.js` a partir da raiz do repositório.
+
+```js
+const resposta = new Response(JSON.stringify({ nome: "Mouse" }), { status: 200 });
+const falha = new Response(null, { status: 404 });
+console.log(resposta.ok, falha.ok);
+resposta.json().then(dados => console.log(dados.nome));
+```
+
+Resultado esperado:
+
+```text
+true false
+Mouse
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. O DOM e a tipagem
 
 O DOM é a representação em árvore de um documento HTML. `document.querySelector()` pode retornar `null`: elementos dependem da estrutura real da página.
@@ -238,3 +260,7 @@ No Chrome/Firefox DevTools: **Elements** para HTML/estilos; **Console** para exc
 - [ ] HTML construído com dados externos não introduz XSS.
 
 **Continuar:** [Testes](06-testes.md) • [React com TypeScript](08-react-typescript.md).
+
+## Laboratório DOM real sem instalação
+
+Abra `exemplos/laboratorio/browser.html` no navegador. Digite Ana e clique em Saudar; a página exibe `Olá, Ana!`. Abra F12 > Console e execute `document.querySelector("#saida").textContent` para conferir a saída. A página usa `textContent`, não `innerHTML`, para tratar a entrada como texto.

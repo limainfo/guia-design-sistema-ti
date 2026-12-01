@@ -3,6 +3,30 @@
 **Origem:** Aula 4 — Ebook, pp. 2–10; Slides, pp. 5–24.  
 **Objetivo:** compreender agendamento, responsividade e fluxos reativos de alto volume.
 
+## 0. Primeiro experimento — Fila de microtarefas e timers
+
+**[APROFUNDAMENTO DIDÁTICO]** O script síncrono termina antes da microtarefa de Promise. O callback do timer roda depois. setTimeout(0) não significa executar imediatamente.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/10-loop.js` a partir da raiz do repositório.
+
+```js
+console.log("A");
+setTimeout(() => console.log("D"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("B");
+```
+
+Resultado esperado:
+
+```text
+A
+B
+C
+D
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. Event Loop em profundidade
 
 O código JS síncrono é executado na pilha de chamadas. Ao término de uma tarefa e nas oportunidades de *microtask checkpoint*, o runtime executa microtarefas pendentes antes de avançar para novas tarefas e oportunidades de renderização. Uma **Promise** é um objeto de estado; os **callbacks de `.then`/`.catch`** e as continuações de `await` são agendados como microtarefas.

@@ -3,6 +3,28 @@
 **Origem:** Aula 1 — Ebook, pp. 9–18 e 26–28; Slides, pp. 20–28.  
 **Objetivo:** escrever código verificável, expressivo e fácil de refatorar.
 
+## 0. Primeiro experimento — Tipos em tempo de execução
+
+**[APROFUNDAMENTO DIDÁTICO]** Em JavaScript, typeof informa o tipo do valor atual. TypeScript acrescenta um contrato antes da execução; não modifica o resultado de typeof.
+
+Abra `node`, digite `.editor`, cole o bloco e pressione Ctrl+D. Ou execute `node exemplos/laboratorio/02-tipos.js` a partir da raiz do repositório.
+
+```js
+let valor = "10";
+console.log(typeof valor, valor + 5);
+valor = Number(valor);
+console.log(typeof valor, valor + 5);
+```
+
+Resultado esperado:
+
+```text
+string 105
+number 15
+```
+
+Para entender o ambiente e evitar conflitos de variáveis, consulte [Laboratório interativo](00-laboratorio-interativo.md). Os exemplos seguintes avançam para o ambiente próprio de cada tecnologia; não cole TS, TSX ou DOM diretamente no REPL do Node.
+
 ## 1. JavaScript x TypeScript
 
 TypeScript é um **superconjunto tipado de JavaScript**, no qual o compilador analisa contratos estáticos e remove informações de tipos da saída JavaScript. O navegador não executa, de modo geral, a sintaxe completa de TypeScript. A segurança estática **não valida dados externos em runtime**.
